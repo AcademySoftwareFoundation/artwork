@@ -40,7 +40,7 @@ defaults:
 # don't touch ;-)
 readme_index:
   with_frontmatter: true
-theme: linuxfoundation/artwork-template
+theme: artwork-template
 exclude:
   - vendor
   - node_modules

@@ -23,7 +23,7 @@ defaults:
       type: "pages"    # usually "pages"
     values:
       layout: "logos"
-      level: "Other Logos"
+      level: "Other Artwork"
   - scope:
       path: "projects"     # directory (relative to site root)
       type: "pages"    # usually "pages"

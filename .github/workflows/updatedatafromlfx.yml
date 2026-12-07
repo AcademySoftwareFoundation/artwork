@@ -12,7 +12,7 @@ jobs:
         with:
           client-id: ${{ vars.APP_CLIENT_ID }}
           private-key: ${{ secrets.APP_PRIVATE_KEY }}
-      - uses: jmertic/lfx-tac-actions@13097c41322c4d3b77ff202c67eb4de5e1a9439b # 20261123
+      - uses: jmertic/lfx-tac-actions@947e14aec393632860682fad1cb9684bbd21a97f # 20261202
         with:
           updateprojects: false
           updatetacmembers: false

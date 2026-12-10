@@ -1,0 +1,39 @@
+name: Check Project Asset Filenames
+
+on:
+  pull_request:
+    paths:
+      - "projects/**"
+
+permissions: {}
+
+jobs:
+  verify-filenames:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Harden Runner
+        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
+        with:
+          egress-policy: audit
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Verify 3- and 4-tier filenames
+        run: |
+          bash scripts/rename-project-assets.sh
+          if ! git diff --cached --quiet; then
+            echo "::error::One or more files in projects/ do not match the required <tier1>-<tier2>[-<tier3>].<ext> naming convention."
+            git status --short
+            exit 1
+          fi
+      - name: Auto-rename project assets
+        if: github.event.pull_request.head.repo.full_name == github.repository
+        run: |
+          bash scripts/rename-project-assets.sh
+          if ! git diff --cached --quiet; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -s -m "chore: normalize project asset filenames"
+            git push
+          fi

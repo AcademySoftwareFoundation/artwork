@@ -1,16 +1,17 @@
-title: Academy Software Foundation (ASWF) Logos
-description: >-
-  Logos and artwork for Academy Software Foundation (ASWF) and it's hosted projects
-
 # Settings
+project_name: Academy Software Foundation (ASWF)
 primary_logo: other/aswf/logo/aqua/aswf-logo-aqua.svg
 header_logo: other/aswf/logo/white/aswf-logo-white.svg
 github_repo: https://github.com/AcademySoftwareFoundation/artwork
-section_image: assets/img/section-background.jpg
 theme_color_1: 36b0c9
-theme_color_2: 159957
+theme_color_2: 36b0c9
+contact_email: support@aswf.io
+font_stylesheet: https://fonts.googleapis.com/css?family=Roboto:700,400%7CTitillium+Web:700,400&ver=7.1.5
+font_heading: 'Titillium Web'
+font_body: 'Roboto'
 ga_tracking_id: 360578303
 clotributor_category_default: Visual Effects and Computer Graphics
+brand_book_url: aswf-brand-book.pdf
 
 # categories of logos, for grouping on main logo page. Must match level: in front matter of each logoset README.md file
 logo_categories:
@@ -44,10 +45,13 @@ defaults:
 readme_index:
   with_frontmatter: true
 theme: artwork-template
+sass:
+  style: compressed
 exclude:
-  - vendor
-  - node_modules
   - Gemfile
   - Gemfile.lock
-  - lfess-artwork
-  - scripts
+  - scripts/
+  - .githooks/
+  - .pre-commit-config.yaml
+  - .rubocop.yml
+  - vendor/

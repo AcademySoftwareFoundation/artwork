@@ -9,6 +9,7 @@ permissions: {}
 
 jobs:
   verify-filenames:
+    if: github.actor != 'github-actions[bot]'
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -19,7 +20,11 @@ jobs:
           egress-policy: audit
       - name: Checkout code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.head.repo.full_name == github.repository && github.head_ref || github.ref }}
+          token: ${{ secrets.GH_PAT || github.token }}
       - name: Verify 3- and 4-tier filenames
+        if: github.event.pull_request.head.repo.full_name != github.repository
         run: |
           bash scripts/rename-project-assets.sh
           if ! git diff --cached --quiet; then

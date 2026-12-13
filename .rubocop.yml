@@ -1,0 +1,6 @@
+AllCops:
+  NewCops: enable
+  Exclude:
+    - 'Gemfile'
+    - '_site/**/*'
+    - 'vendor/**/*'

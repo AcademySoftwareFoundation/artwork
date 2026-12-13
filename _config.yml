@@ -20,7 +20,7 @@ logo_categories:
   - Other Artwork
   - Archived
 
-# maps each directory to a category and level by default so you don't need to specific this in each one; can be overriden however in each directory's README.md file frontmatter
+# Maps each directory to a category and level by default so you don't need to specify this in each directory's README.md front matter; these values can be overridden there.
 defaults:
   - scope:
       path: "other"
